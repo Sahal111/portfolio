@@ -4,32 +4,52 @@
 
 export const profile = {
   name: "Muhammad Sahal Anwar Hadi",
-  role: "Graphic Designer",
+  role: "Software Developer & Networking",
   photo: "", // mis. '/img/me.png' (PNG transparan, foto cutout)
-  bio1: "Halo, saya Muhammad Sahal Anwar Hadi. Presentasi ini adalah kumpulan karya terbaik yang menunjukkan skill, kreativitas, dan pertumbuhan profesional saya.",
-  bio2: "Lewat portofolio ini, ide saya ubah jadi visual yang bersih, berani, dan meninggalkan kesan.",
-  stats: [
-    { n: 50, l: "Projects" },
-    { n: 3, l: "Tahun" },
-    { n: 20, l: "Klien" },
-  ],
+  bio1: "Hi, I'm Muhammad Sahal Anwar Hadi, a student at Universitas Nahdlatul Ulama Indonesia who builds software and works with networks and servers.",
+  bio2: "My work spans a school information system, an AI-assisted menu recommender, a digital election platform in development, and networking labs in Cisco Packet Tracer and Windows Server.",
+  stats: [],
   phone: "+62 812 0000 0000",
   ig: "@username",
   email: "email@domain.com",
 };
 
+// Diambil dari teknologi di repo; hapus yang belum kamu kuasai.
 export const skills = {
-  list: [
-    { n: "Branding", v: 90 },
-    { n: "Social Media Posts", v: 85 },
-    { n: "Print Media Designs", v: 80 },
-    { n: "Video Editing", v: 70 },
+  groups: [
+    { n: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Vite"] },
+    { n: "Backend", items: ["Laravel", "FastAPI", "Python"] },
+    { n: "Data", items: ["PostgreSQL", "MySQL", "Supabase", "Redis"] },
+    { n: "Tools", items: ["Git", "Docker", "RabbitMQ"] },
+    {
+      n: "Data & AI",
+      items: [
+        "Pandas",
+        "NumPy",
+        "scikit-learn",
+        "OpenCV",
+        "Pillow",
+        "Matplotlib",
+        "Jupyter",
+      ],
+    },
+    {
+      n: "Networking",
+      items: [
+        "Cisco Packet Tracer",
+        "Static routing",
+        "EIGRP",
+        "OSPF",
+        "Windows Server",
+        "Active Directory",
+      ],
+    },
   ],
   tools: [
-    { k: "Ps", n: "Photoshop", v: 90, c: "#31A8FF", bg: "#001E36" },
-    { k: "Ai", n: "Illustrator", v: 85, c: "#FF9A00", bg: "#330000" },
-    { k: "Pr", n: "Premiere Pro", v: 70, c: "#9999FF", bg: "#00005B" },
-    { k: "Id", n: "InDesign", v: 65, c: "#FF3366", bg: "#49021F" },
+    { k: "Re", c: "#61DAFB", bg: "#06242e" },
+    { k: "Py", c: "#FFD43B", bg: "#1d2b3a" },
+    { k: "La", c: "#FF5A4F", bg: "#330000" },
+    { k: "Dk", c: "#4AA8FF", bg: "#001E36" },
   ],
 };
 
@@ -84,9 +104,3 @@ export const categories = [
   },
 ]
 
-// Tile Project diambil otomatis dari GitHub (placeholder dipakai kalau gagal/offline).
-export const github = {
-  user: 'Sahal111',
-  // repo yang tidak ingin ditampilkan (nama persis)
-  exclude: ['Sahal111', 'HelloWorld', 'codingan', 'kls-TI', 'Portfolio'],
-}

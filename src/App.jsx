@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, skills, categories, marquee, github } from "./data";
+import { profile, skills, categories, marquee } from "./data";
+import Projects from "./Projects";
 import "./index.css";
 
 /* ---------- hooks & helpers ---------- */
@@ -134,29 +135,6 @@ function Magnetic({ children, ...rest }) {
     >
       {children}
     </button>
-  );
-}
-
-function CountUp({ to, suffix = "+" }) {
-  const [ref, seen] = useInView(0.5);
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!seen) return;
-    let raf;
-    const t0 = performance.now();
-    const tick = (t) => {
-      const p = Math.min((t - t0) / 1400, 1);
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [seen, to]);
-  return (
-    <b ref={ref}>
-      {n}
-      {suffix}
-    </b>
   );
 }
 
@@ -415,19 +393,19 @@ function Hero() {
     <section id="home" className="sec hero" ref={ref} onMouseMove={move}>
       <Header />
       <div className="hero-sub">
-        <span>Graphic Designer Portfolio</span>
+        <span>Software Developer Portfolio</span>
         <span>{profile.name}</span>
       </div>
       <h1 className="hero-title">
         <Letters text="PORTFOLIO" base={1000} />
-        <Script delay={1900}>Graphic Design</Script>
+        <Script delay={1900}>Software Developer</Script>
       </h1>
-      {icon("Pr", "14%", "16%", 40, -8)}
-      {icon("Ps", "78%", "12%", -50, 10)}
-      {icon("Ai", "6%", "78%", 60, -12)}
-      {icon("Id", "86%", "72%", -35, 8)}
+      {icon("Re", "14%", "16%", 40, -8)}
+      {icon("Py", "78%", "12%", -50, 10)}
+      {icon("La", "6%", "78%", 60, -12)}
+      {icon("Dk", "86%", "72%", -35, 8)}
       <div className="depth" style={{ left: "30%", top: "76%", "--z": 70 }}>
-        <Doodle kind="pen" color="white" size={46} rot={-18} />
+        <Doodle kind="star" color="white" size={46} rot={-18} />
       </div>
       <Doodle
         kind="squiggle"
@@ -462,18 +440,10 @@ function About() {
       <div className="about-grid">
         <div>
           <Title main="Hello I'm" script={profile.name} />
-          <Typewriter text={profile.bio1} />
+          <Typewriter text={profile.bio1 ?? ""} />
           <Reveal delay={200}>
             <p className="bio">{profile.bio2}</p>
           </Reveal>
-          <div className="stats">
-            {profile.stats.map((s) => (
-              <div key={s.l} className="stat">
-                <CountUp to={s.n} />
-                <span>{s.l}</span>
-              </div>
-            ))}
-          </div>
         </div>
         <Reveal from="right" className="photo-wrap">
           <Tilt className="photo" max={12}>
@@ -495,7 +465,7 @@ function About() {
             style={{ left: "-70px", top: "10%" }}
           />
           <Doodle
-            kind="pen"
+            kind="star"
             size={48}
             rot={-12}
             style={{ left: "-10px", bottom: "-10px" }}
@@ -546,60 +516,9 @@ function Silhouette() {
         fontSize="16"
         letterSpacing="3"
       >
-        FOTO KAMU
+        YOUR PHOTO
       </text>
     </svg>
-  );
-}
-
-function SkillBar({ name, v, delay }) {
-  const [ref, seen] = useInView(0.4);
-  return (
-    <li ref={ref} className="bar">
-      <div>
-        <span>{name}</span>
-        <CountUp to={v} suffix="%" />
-      </div>
-      <i>
-        <u
-          style={{
-            transform: `scaleX(${seen ? v / 100 : 0})`,
-            transitionDelay: `${delay}ms`,
-          }}
-        />
-      </i>
-    </li>
-  );
-}
-
-const RING = 2 * Math.PI * 34;
-
-function ToolRing({ t, delay }) {
-  const [ref, seen] = useInView(0.4);
-  return (
-    <div ref={ref} className="tool-wrap">
-      <div className="tool">
-        <svg viewBox="0 0 80 80" className="ring" aria-hidden="true">
-          <circle cx="40" cy="40" r="34" className="ring-bg" />
-          <circle
-            cx="40"
-            cy="40"
-            r="34"
-            className="ring-fg"
-            style={{
-              stroke: t.c,
-              strokeDasharray: RING,
-              strokeDashoffset: seen ? RING * (1 - t.v / 100) : RING,
-              transitionDelay: `${delay}ms`,
-            }}
-          />
-        </svg>
-        <SoftIcon k={t.k} className="big" />
-      </div>
-      <span className="tool-n">
-        {t.n} · {t.v}%
-      </span>
-    </div>
   );
 }
 
@@ -609,22 +528,16 @@ function Skills() {
       <Header />
       <Title main="Skills & Tools" script={profile.name} align="center" />
       <Tilt className="paper" max={6}>
-        <div>
-          <h3>Designing Skills</h3>
-          <ul className="bars">
-            {skills.list.map((s, i) => (
-              <SkillBar key={s.n} name={s.n} v={s.v} delay={i * 160} />
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3>Softwares</h3>
-          <div className="tools">
-            {skills.tools.map((t, i) => (
-              <ToolRing key={t.k} t={t} delay={i * 200} />
-            ))}
+        {skills.groups.map((g) => (
+          <div key={g.n}>
+            <h3>{g.n}</h3>
+            <ul>
+              {g.items.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
       </Tilt>
       <Doodle
         kind="squiggle"
@@ -644,35 +557,6 @@ function Skills() {
 }
 
 const PALETTE = 6;
-
-function useRepos() {
-  const [repos, setRepos] = useState(null)
-  useEffect(() => {
-    fetch(`https://api.github.com/users/${github.user}/repos?per_page=100`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((all) =>
-        setRepos(
-          all
-            .filter((r) => !r.fork && !github.exclude.includes(r.name))
-            .sort(
-              (a, b) =>
-                b.stargazers_count - a.stargazers_count ||
-                new Date(b.pushed_at) - new Date(a.pushed_at),
-            )
-            .slice(0, github.max)
-            .map((r) => ({
-              t: r.name.replace(/[_-]/g, " "),
-              href: r.html_url,
-              lang: r.language || "",
-              desc: r.description || "",
-              src: `https://opengraph.githubassets.com/1/${github.user}/${r.name}`,
-            })),
-        ),
-      )
-      .catch(() => {}); // gagal/limit: tetap pakai placeholder
-  }, [])
-  return repos
-}
 
 function Tile({ tile, ci, i, onOpen }) {
   const [ref, seen] = useInView(0.1);
@@ -895,7 +779,6 @@ function Contact() {
 
 export default function App() {
   const [open, setOpen] = useState(null);
-  const repos = useRepos();
   return (
     <>
       <Loader />
@@ -907,12 +790,11 @@ export default function App() {
         <About />
         <Skills />
         {categories.map((c, ci) => (
-          <Gallery
-            key={c.id}
-            cat={repos && c.id === "project" ? { ...c, tiles: repos } : c}
-            ci={ci}
-            onOpen={setOpen}
-          />
+          c.id === "project" ? (
+            <Projects key={c.id} header={<Header />} title={<Title main={c.title} script="Selected Work" />} />
+          ) : (
+            <Gallery key={c.id} cat={c} ci={ci} onOpen={setOpen} />
+          )
         ))}
         <Marquee rev />
         <Contact />
