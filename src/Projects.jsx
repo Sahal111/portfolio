@@ -187,21 +187,31 @@ function Visual({ p }) {
   );
 }
 
-const Links = ({ p }) =>
-  (p.repo || p.demo) && (
-    <div className="plinks">
-      {p.repo && (
-        <a className="pill" href={p.repo} target="_blank" rel="noreferrer">
-          GitHub repository
-        </a>
-      )}
-      {p.demo && (
-        <a className="pill" href={p.demo} target="_blank" rel="noreferrer">
-          Live demo
-        </a>
-      )}
-    </div>
+const Links = ({ p }) => {
+  const list =
+    p.links ||
+    [
+      p.repo && { label: "GitHub repository", url: p.repo },
+      p.demo && { label: "Live demo", url: p.demo },
+    ].filter(Boolean);
+  return (
+    list.length > 0 && (
+      <div className="plinks">
+        {list.map((l) => (
+          <a
+            key={l.url}
+            className="pill"
+            href={l.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {l.label}
+          </a>
+        ))}
+      </div>
+    )
   );
+};
 
 function Card({ p, i, onOpen }) {
   const ref = useRef(null);
@@ -328,22 +338,12 @@ function useReveal(dep) {
   }, [dep]);
 }
 
-const tabs = ["All", "Software", "Data & AI", "Networking"];
-
 export default function Projects({ header, title }) {
   const [open, setOpen] = useState(null);
-  const [tab, setTab] = useState("All");
-  const [ind, setInd] = useState({ x: 0, w: 0 });
-  const bar = useRef(null),
-    rail = useRef(null);
-  const shown = projects.filter((p) => tab === "All" || p.group === tab);
-  const feat = shown.filter((p) => p.featured),
-    rest = shown.filter((p) => !p.featured);
-  useReveal(tab);
-  useEffect(() => {
-    const b = bar.current.querySelector("button.on");
-    if (b) setInd({ x: b.offsetLeft, w: b.offsetWidth });
-  }, [tab]);
+  const rail = useRef(null);
+  const feat = projects.filter((p) => p.featured),
+    rest = projects.filter((p) => !p.featured);
+  useReveal(0);
   const go = (d) =>
     rail.current.scrollBy({
       left: d * rail.current.clientWidth * 0.7,
@@ -354,65 +354,32 @@ export default function Projects({ header, title }) {
       {header}
       {title}
       <div className="pwrap">
-        <div className="pbar">
-          <div className="pfilter" role="tablist" ref={bar}>
-            <span
-              className="pind"
-              style={{ width: ind.w, transform: `translateX(${ind.x}px)` }}
-            />
-            {tabs.map((t) => (
-              <button
-                key={t}
-                role="tab"
-                aria-selected={tab === t}
-                className={tab === t ? "on" : ""}
-                onClick={() => setTab(t)}
-              >
-                {t}{" "}
-                <sup>
-                  {projects.filter((p) => t === "All" || p.group === t).length}
-                </sup>
-              </button>
-            ))}
+        <div className="phead rv">
+          <h3 className="pgroup">Featured</h3>
+          <span className="pline" />
+          <div className="parrows">
+            <button onClick={() => go(-1)} aria-label="Previous">
+              ←
+            </button>
+            <button onClick={() => go(1)} aria-label="Next">
+              →
+            </button>
           </div>
-          <p className="pcount">{shown.length} projects</p>
         </div>
-        {feat.length > 0 && (
-          <>
-            <div className="phead rv">
-              <h3 className="pgroup">Featured</h3>
-              <span className="pline" />
-              <div className="parrows">
-                <button onClick={() => go(-1)} aria-label="Previous">
-                  ←
-                </button>
-                <button onClick={() => go(1)} aria-label="Next">
-                  →
-                </button>
-              </div>
-            </div>
-            <div className="prail" ref={rail} key={"f" + tab}>
-              {feat.map((p, i) => (
-                <Card key={p.name} p={p} i={i} onOpen={setOpen} />
-              ))}
-            </div>
-          </>
-        )}
-        {rest.length > 0 && (
-          <>
-            <div className="phead rv">
-              <h3 className="pgroup">
-                {tab === "Networking" ? "Networking labs" : "More projects"}
-              </h3>
-              <span className="pline" />
-            </div>
-            <div className="pgrid" key={"g" + tab}>
-              {rest.map((p, i) => (
-                <Card key={p.name} p={p} i={i % 6} onOpen={setOpen} />
-              ))}
-            </div>
-          </>
-        )}
+        <div className="prail" ref={rail}>
+          {feat.map((p, i) => (
+            <Card key={p.name} p={p} i={i} onOpen={setOpen} />
+          ))}
+        </div>
+        <div className="phead rv">
+          <h3 className="pgroup">More work</h3>
+          <span className="pline" />
+        </div>
+        <div className="pgrid">
+          {rest.map((p, i) => (
+            <Card key={p.name} p={p} i={i} onOpen={setOpen} />
+          ))}
+        </div>
       </div>
       {open && <Detail p={open} onClose={() => setOpen(null)} />}
     </section>
